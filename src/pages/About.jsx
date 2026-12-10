@@ -3,7 +3,7 @@ import { profile, coreCapabilities } from '../data'
 import HireActions from '../components/HireActions'
 
 // Portrait: replace PORTRAIT with a real photo path (e.g. images/rafaelle-portrait.jpg). Never use stock or generated images.
-const PORTRAIT = 'images/rafaelle-portrait.jpg'
+const PORTRAIT = 'images/rafaelle-portrait-800.webp'
 
 const approach = [
   { title: 'Understand the problem', text: 'I start by understanding the user, the workflow, the business context, and the real problem behind the request.' },
@@ -21,7 +21,7 @@ export default function About() {
       <header className="wrap ab-hero">
         <Reveal className="ab-portrait">
           {PORTRAIT
-            ? <img src={`${import.meta.env.BASE_URL}${PORTRAIT}`} alt="Portrait of Rafaelle Weran" />
+            ? <img src={`${import.meta.env.BASE_URL}${PORTRAIT}`} alt="Portrait of Rafaelle Weran" width="800" height="1200" fetchPriority="high" />
             : <div className="ab-portrait-empty"><span className="label">Photo</span><span>Portrait</span></div>}
         </Reveal>
         <div className="ab-hero-text">
