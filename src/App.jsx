@@ -3,6 +3,8 @@ import Reveal from './components/Reveal'
 import CaseStudy from './components/CaseStudy'
 import HireActions from './components/HireActions'
 import Testimonial from './components/Testimonial'
+import LoopVideo from './components/LoopVideo'
+import { CraftStates, CraftWorkflow } from './components/Craft'
 import MyClinic360 from './pages/MyClinic360'
 import Medco from './pages/Medco'
 import About from './pages/About'
@@ -48,7 +50,7 @@ function Hero() {
         <Reveal as="p" className="hero-meta">Senior Product Designer · Edmonton, Canada · Originally from Brazil · {profile.workEligibility}</Reveal>
       </div>
       <Reveal className="hero-avatar">
-        <img src={`${import.meta.env.BASE_URL}images/rafaelle-portrait.jpg`} alt="Rafaelle Weran" />
+        <img src={`${import.meta.env.BASE_URL}images/rafaelle-portrait-640.webp`} alt="Rafaelle Weran" width="640" height="640" fetchPriority="high" />
       </Reveal>
     </header>
   )
@@ -102,7 +104,7 @@ const visibleCases = cases.filter((c) => !c.hidden)
 
 function Home() {
   return (
-    <>
+    <main>
       <Hero />
 
       <section id="work">
@@ -116,51 +118,19 @@ function Home() {
       </section>
 
       <WorkedWith />
-      <Approach />
-
-      <section id="builds" className="builds-sec">
+      <section id="craft-preview" className="craft-preview">
         <div className="wrap">
-          <div className="builds">
-            <div className="builds-head">
-              <Reveal as="h3">Other work</Reveal>
-              <Reveal as="p">Websites I designed and built in code, end to end.</Reveal>
-            </div>
-            <div className="builds-grid">
-              {builds.map((b) => (
-                <Reveal as="article" key={b.name} className={b.video ? 'build has-media' : 'build'}>
-                  {b.video && (
-                    <a href={b.url} target="_blank" rel="noreferrer" className="build-media" aria-label={`Open ${b.name} live website`}>
-                      <video
-                        poster={b.poster} autoPlay muted loop playsInline preload="metadata" aria-hidden="true"
-                        // Slower, calmer scroll than the raw recording.
-                        ref={(v) => { if (v) { v.defaultPlaybackRate = 0.6; v.playbackRate = 0.6 } }}
-                        onLoadedMetadata={(e) => { e.currentTarget.playbackRate = 0.6 }}
-                        onPlay={(e) => { e.currentTarget.playbackRate = 0.6 }}
-                        onError={(e) => {
-                          // Fall back to MP4 if the browser fails to decode the WebM.
-                          const v = e.currentTarget
-                          if (!v.dataset.fallback) { v.dataset.fallback = '1'; v.src = b.video; v.play().catch(() => {}) }
-                        }}
-                      >
-                        {b.videoWebm && <source src={b.videoWebm} type="video/webm" />}
-                        <source src={b.video} type="video/mp4" />
-                      </video>
-                    </a>
-                  )}
-                  <p className="label">{b.type}</p>
-                  <h4>{b.name}</h4>
-                  <p className="build-desc">{b.description}</p>
-                  <dl>
-                    <div><dt>Role</dt><dd>{b.role}</dd></div>
-                    <div><dt>Scope</dt><dd>{b.scope}</dd></div>
-                  </dl>
-                  <a className="build-link" href={b.url} target="_blank" rel="noreferrer">View live website ↗</a>
-                </Reveal>
-              ))}
-            </div>
+          <div className="craft-preview-head">
+            <Reveal as="h2">Interface craft</Reveal>
+            <Reveal as="p">Two examples from real products. The rest, with anatomy, tokens and responsive layouts, is on How I work.</Reveal>
           </div>
+          <CraftStates />
+          <CraftWorkflow />
+          <Reveal as="a" href="/how-i-work#craft" className="tile-more craft-preview-link">See how I work<i aria-hidden="true">→</i></Reveal>
         </div>
       </section>
+
+      <Approach />
 
       <section id="experience">
         <div className="wrap">
@@ -175,6 +145,38 @@ function Home() {
             ))}
           </ul>
           <Reveal as="a" href="/experience" className="exp-more">Full experience and CV →</Reveal>
+        </div>
+      </section>
+
+      <section id="builds" className="builds-sec">
+        <div className="wrap">
+          <div className="builds">
+            <div className="builds-head">
+              <Reveal as="h2">Shipped end to end</Reveal>
+              <Reveal as="p">Two products I designed and coded myself, from information architecture to deploy. Proof that the handoff I write is the handoff I can execute.</Reveal>
+            </div>
+            <div className="builds-grid">
+              {builds.map((b) => (
+                <Reveal as="article" key={b.name} className={b.video ? 'build has-media' : 'build'}>
+                  {b.video && (
+                    <LoopVideo
+                      href={b.url} linkLabel={`Open ${b.name} live website`} label={`${b.name} preview`}
+                      poster={b.poster} rate={0.6}
+                      sources={[...(b.videoWebm ? [{ src: b.videoWebm, type: 'video/webm' }] : []), { src: b.video, type: 'video/mp4' }]}
+                    />
+                  )}
+                  <p className="label">{b.type}</p>
+                  <h3>{b.name}</h3>
+                  <p className="build-desc">{b.description}</p>
+                  <dl>
+                    <div><dt>Role</dt><dd>{b.role}</dd></div>
+                    <div><dt>Scope</dt><dd>{b.scope}</dd></div>
+                  </dl>
+                  <a className="build-link" href={b.url} target="_blank" rel="noreferrer">View live website ↗</a>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -194,7 +196,7 @@ function Home() {
           </footer>
         </div>
       </section>
-    </>
+    </main>
   )
 }
 
@@ -203,6 +205,7 @@ const pages = {
   '/work/myclinic360': MyClinic360, '/work/medco': Medco,
   '/about': About, '/experience': Experience, '/how-i-work': HowIWork,
 }
+const isBrowser = typeof window !== 'undefined'
 const currentPath = () => window.location.pathname.replace(/\/+$/, '') || '/'
 
 function applyHead(path) {
@@ -217,16 +220,17 @@ function applyHead(path) {
   set('link[rel="canonical"]', url)
 }
 
-if (window.location.hash.startsWith('#/')) {
+if (isBrowser && window.location.hash.startsWith('#/')) {
   window.history.replaceState(null, '', window.location.hash.slice(1))
 }
 // "/work" is the projects index on the home page.
-if (window.location.pathname.replace(/\/+$/, '') === '/work') {
+if (isBrowser && window.location.pathname.replace(/\/+$/, '') === '/work') {
   window.history.replaceState(null, '', '/#work')
 }
 
-export default function App() {
-  const [path, setPath] = useState(currentPath)
+// ssrPath is set only when the page is prerendered at build time (src/entry-server.jsx).
+export default function App({ ssrPath }) {
+  const [path, setPath] = useState(() => ssrPath ?? currentPath())
   const Page = pages[path] || (path === '/' ? null : NotFound)
 
   useEffect(() => {
@@ -260,9 +264,10 @@ export default function App() {
 
   return (
     <>
+      <a href="#content" className="skip-link">Skip to content</a>
       <Nav />
       <div id="top" />
-      {Page ? <Page /> : <Home />}
+      <div id="content" tabIndex={-1}>{Page ? <Page /> : <Home />}</div>
     </>
   )
 }

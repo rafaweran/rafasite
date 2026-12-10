@@ -99,7 +99,7 @@ section { border-top: 0; padding: clamp(64px, 8vw, 120px) 0; }
 /* ---------- Case studies ---------- */
 
 /* Boxes become open blocks separated by a hairline */
-.cs-col, .cs-metric, .cs-reflection, .cs-flowblock, .cs-why, .cs-principle, .md-v, .mc-iter, .uj-log,
+.cs-col, .cs-metric, .cs-reflection, .cs-flowblock, .cs-why, .cs-principle, .md-v, .mc-iter,
 .ex-flow li, .cs-goals {
   background: none !important;
   border: 0 !important;
@@ -111,7 +111,7 @@ section { border-top: 0; padding: clamp(64px, 8vw, 120px) 0; }
 .ex-flow-n { color: var(--muted) !important; }
 
 /* Chips and pills read as plain text with arrows */
-.cs-chain span, .uj-chips li, .cs-badges span, .md-explore-tag, .cs-fragments li {
+.cs-chain span, .cs-badges span, .md-explore-tag, .cs-fragments li {
   background: none !important;
   border: 0 !important;
   padding: 0 !important;
@@ -123,7 +123,6 @@ section { border-top: 0; padding: clamp(64px, 8vw, 120px) 0; }
 .cs-fragments li { margin: 0 !important; font-size: 18px; color: var(--subtle); }
 .md-explore-tag::before { content: "· "; }
 .md-lane-name { font: 500 15px var(--sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text) !important; }
-.uj-chips { gap: 6px 20px; }
 
 /* Chapter index: a plain list of links */
 .cs-arc { border: 0 !important; background: none !important; }
@@ -162,25 +161,22 @@ section { border-top: 0; padding: clamp(64px, 8vw, 120px) 0; }
 
 /* Code font only for real code; everything else is Inter, sentence case */
 :root { --mono: "Inter", system-ui, sans-serif; }
-.ex-prompt, .ex-prompt *, .uj-log, .uj-log * { font-family: "JetBrains Mono", ui-monospace, monospace !important; }
+.ex-prompt, .ex-prompt * * { font-family: "JetBrains Mono", ui-monospace, monospace !important; }
 * { text-transform: none !important; letter-spacing: 0; }
 
 /* Pills, tags and dashed boxes become plain text */
-.tags li, .flag-badge, .cs-balance li, .cs-story-tag, .cs-hypothesis, .cs-shift-list li, .uj-rank, .uj-live,
-.uj-frag-sources span, .uj-frag-unclear li, .ab-domains li, .uj-demo, .status {
+.tags li, .flag-badge, .cs-balance li, .cs-story-tag, .cs-hypothesis, .cs-shift-list li, .ab-domains li, .status {
   background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important;
   color: var(--subtle) !important;
 }
-.tags, .cs-balance, .cs-shift-list, .uj-frag-unclear, .ab-domains, .uj-frag-sources { gap: 6px 20px !important; }
-.uj-demo { position: static !important; display: block; margin-top: 8px; font-size: 13px; }
+.tags, .cs-balance, .cs-shift-list, .ab-domains { gap: 6px 20px !important; }
 
 /* Remaining cards become open blocks */
-.build, .uj-score div, .uj-why, .md-guard, .craft-card, .cf-anatomy-ui {
+.build, .md-guard, .craft-card, .cf-anatomy-ui {
   background: none !important; border: 0 !important; border-top: 1px solid var(--line) !important;
   border-radius: 0 !important; padding-left: 0 !important; padding-right: 0 !important;
 }
 .md-chat { border-radius: 6px !important; }
-.uj-bar span { background: var(--rose) !important; }
 
 /* Numbers and accents: dark, not purple */
 .mc-iter-n, .cs-insight-list .n, .ab-approach .n, .cap .label,
@@ -193,12 +189,12 @@ section { border-top: 0; padding: clamp(64px, 8vw, 120px) 0; }
 /* Statements and highlights in text color; purple only on links and markers */
 .cs-statement.small, .cs-statement.first, .cs-statement.accent, .cs-bigstat b, .cs-subhead, .cs-hypothesis p + p,
 .cs-research-side > div > b, .cs-shift > li:nth-child(3) .cs-shift-text, .md-v2 .md-v-title, .md-gap p:last-child,
-.md-evolution li.key .label, .uj-frag-result, .uj-tradeoffs.v2, .ab-years div:first-child b, .ab-pull span,
-.ab-path span.on, .cs-flow li.post span, .uj-role.external .label, .md-guard .label, .uj-why .label,
+.md-evolution li.key .label, .ab-years div:first-child b, .ab-pull span,
+.ab-path span.on, .cs-flow li.post span, .md-guard .label,
 .ex-prompt span, .md-ba-shot figcaption .label {
   color: var(--text) !important; font-style: normal !important;
 }
-.cs-bigstat b, .cs-subhead, .cs-hypothesis p + p, .uj-frag-result, .ab-pull span { font-family: var(--sans) !important; font-weight: 500 !important; }
+.cs-bigstat b, .cs-subhead, .cs-hypothesis p + p, .ab-pull span { font-family: var(--sans) !important; font-weight: 500 !important; }
 .contact h2 a { font-style: normal; }
 
 /* ---------- Case pages: reading column + wide images ---------- */
@@ -213,13 +209,9 @@ section { border-top: 0; padding: clamp(64px, 8vw, 120px) 0; }
 .cs-head, .cs-beat-head { max-width: 760px; }
 
 /* Images and screens get room and a grey board */
-.cs-canvas-img, .uj-screen, .shot, .mock-stage { background: var(--surface) !important; border: 0 !important; border-radius: 2px !important; }
+.cs-canvas-img, .shot, .mock-stage { background: var(--surface) !important; border: 0 !important; border-radius: 2px !important; }
 figure figcaption, .cs-caption { font-size: 14px; color: var(--muted); }
 
-.uj-methods span { background: none !important; border: 0 !important; padding: 0 !important; color: var(--subtle) !important; }
-.uj-methods { gap: 6px 12px !important; align-items: baseline; }
-.uj-frag-sources { align-items: baseline !important; }
-.uj-frag-sources span { transform: none !important; margin: 0 !important; }
 
 /* =================================================================
    Minimal, elegant layer: white space, light type, one column of work
@@ -438,8 +430,7 @@ h1, .hero-line, .sec-head h2, .cs-hero h1, .cs-head h2, .tile-title, .approach-t
 .cs-two { display: grid !important; grid-template-columns: 1fr !important; gap: 32px !important; }
 
 /* Wide media */
-.cs-canvas, .cs-clip, .mock-stage, .cs-mosaic, .cs-tile-img, .cs-ba, .cs-compare, .md-phone-row, .md-ba,
-.uj-screen, .uj-annotated, .uj-sealed, .cs-wide, .cs .wrap > .reveal > .mock-stage, .md-blueprint {
+.cs-canvas, .cs-clip, .mock-stage, .cs-mosaic, .cs-tile-img, .cs-ba, .cs-compare, .md-phone-row, .md-ba, .cs-wide, .cs .wrap > .reveal > .mock-stage, .md-blueprint {
   width: min(var(--wide), calc(100vw - 2 * var(--gutter))) !important;
   max-width: none !important;
   margin-left: calc(50% - min(var(--wide), calc(100vw - 2 * var(--gutter))) / 2) !important;
@@ -463,11 +454,11 @@ h1, .hero-line, .sec-head h2, .cs-hero h1, .cs-head h2, .tile-title, .approach-t
 /* Headings and statements share the display face */
 .cs-head h2 { font-size: clamp(28px, 3vw, 40px) !important; line-height: 1.14 !important; }
 .cs-statement, .cs-statement.accent, .cs-statement.first, .cs-statement.small, .cs-hypothesis p + p,
-.cs-principle p + p, .cs-quote, .cs-quote.big, .cs-end-statement, .uj-frag-result, .md-ba-sum, .cs-story-title {
+.cs-principle p + p, .cs-quote, .cs-quote.big, .cs-end-statement, .md-ba-sum, .cs-story-title {
   font-family: var(--display) !important; font-weight: 300 !important; font-style: normal !important;
   letter-spacing: -0.01em !important; color: var(--text) !important;
 }
-.cs-statement, .cs-hypothesis p + p, .cs-principle p + p, .cs-quote, .cs-quote.big, .uj-frag-result {
+.cs-statement, .cs-hypothesis p + p, .cs-principle p + p, .cs-quote, .cs-quote.big {
   font-size: clamp(24px, 2.4vw, 32px) !important; line-height: 1.25 !important;
 }
 .cs-quote span, .cs-quote.big span { display: inline !important; margin: 0 !important; font-style: italic !important; }
@@ -476,7 +467,7 @@ h1, .hero-line, .sec-head h2, .cs-hero h1, .cs-head h2, .tile-title, .approach-t
 .cs-punch { font-size: 18px !important; }
 
 /* Numbers: display face, text colour */
-.gold, .cs-outcomes b, .cs-bigstat b, .uj-score b { color: var(--text) !important; font-family: var(--display) !important; font-weight: 300 !important; }
+.gold, .cs-outcomes b, .cs-bigstat b { color: var(--text) !important; font-family: var(--display) !important; font-weight: 300 !important; }
 .cs-outcomes, .cs-outcomes.three { grid-template-columns: repeat(3, 1fr) !important; gap: 24px !important; }
 .cs-outcomes b { font-size: clamp(30px, 3.2vw, 44px) !important; line-height: 1.05 !important; }
 @media (max-width: 760px) { .cs-outcomes, .cs-outcomes.three { grid-template-columns: 1fr !important; } }
@@ -492,7 +483,7 @@ h1, .hero-line, .sec-head h2, .cs-hero h1, .cs-head h2, .tile-title, .approach-t
 /* Exceptions that need the wide measure */
 .cs-hero.md-hero { max-width: calc(var(--wide) + 2 * var(--gutter)) !important; grid-template-columns: 1.2fr 1fr !important; }
 .cs-hero.md-hero h1 { font-size: clamp(34px, 3.8vw, 52px) !important; }
-.md-ba-list, .uj-roles, .uj-score, .md-evolution, .md-lanes, .cs-outcomes, .mc-iterations, .ex-flow {
+.md-ba-list, .md-evolution, .md-lanes, .cs-outcomes, .mc-iterations, .ex-flow {
   width: min(var(--wide), calc(100vw - 2 * var(--gutter))) !important;
   max-width: none !important;
   margin-left: calc(50% - min(var(--wide), calc(100vw - 2 * var(--gutter))) / 2) !important;
@@ -532,13 +523,13 @@ h1, .hero-line, .sec-head h2, .cs-hero h1, .cs-head h2, .tile-title, .approach-t
 
 /* Emphasis: one style for every statement and pull line */
 .cs-statement, .cs-statement.accent, .cs-statement.first, .cs-statement.small, .cs-hypothesis p + p,
-.cs-principle p + p, .cs-quote, .cs-quote.big, .uj-frag-result, .cs-punch {
+.cs-principle p + p, .cs-quote, .cs-quote.big, .cs-punch {
   font-family: var(--sans) !important; font-weight: 500 !important; font-style: normal !important;
   font-size: clamp(20px, 1.9vw, 24px) !important; line-height: 1.4 !important; letter-spacing: -0.01em !important;
   color: var(--text) !important;
   position: relative; padding-left: 20px !important; margin-top: 40px !important; margin-bottom: 32px !important;
 }
-.cs-statement::before, .cs-hypothesis p + p::before, .cs-principle p + p::before, .cs-quote::before, .uj-frag-result::before, .cs-punch::before {
+.cs-statement::before, .cs-hypothesis p + p::before, .cs-principle p + p::before, .cs-quote::before, .cs-punch::before {
   content: ""; position: absolute; left: 0; top: 0.25em; bottom: 0.25em; width: 2px; background: var(--rose);
 }
 .cs-quote span, .cs-quote.big span { font-style: normal !important; color: var(--muted) !important; }
@@ -553,7 +544,7 @@ h1, .hero-line, .sec-head h2, .cs-hero h1, .cs-head h2, .tile-title, .approach-t
 .cs-arc { gap: 4px 0 !important; margin-top: 40px !important; }
 .cs-arc a { font-size: 14px !important; color: var(--muted) !important; }
 .cs-arc a span { color: var(--muted) !important; margin-right: 6px; }
-.cs-statement, .cs-hypothesis p + p, .cs-principle p + p, .cs-quote, .uj-frag-result, .cs-punch { margin-bottom: 32px !important; }
+.cs-statement, .cs-hypothesis p + p, .cs-principle p + p, .cs-quote, .cs-punch { margin-bottom: 32px !important; }
 .cs-hypothesis p + p, .cs-principle p + p { margin-bottom: 0 !important; }
 html, body { overflow-x: clip; }
 
@@ -590,14 +581,14 @@ section { padding: var(--s-section) 0 !important; }
 .cs-beat { margin-top: var(--s-block) !important; }
 .cs-two { gap: 28px !important; }
 .cs-head { margin-bottom: 28px !important; }
-.cs-statement, .cs-statement.first, .cs-statement.accent, .cs-hypothesis p + p, .cs-principle p + p, .cs-quote, .uj-frag-result, .cs-punch {
+.cs-statement, .cs-statement.first, .cs-statement.accent, .cs-hypothesis p + p, .cs-principle p + p, .cs-quote, .cs-punch {
   margin-top: 32px !important;
 }
-.cs-statement, .cs-statement.first, .cs-statement.accent, .cs-quote, .uj-frag-result, .cs-punch { margin-bottom: 0 !important; }
+.cs-statement, .cs-statement.first, .cs-statement.accent, .cs-quote, .cs-punch { margin-bottom: 0 !important; }
 .cs-statement + *, .cs-punch + *, .cs-quote + * { margin-top: 28px !important; }
 
 /* Media and their captions */
-.cs-clip, .cs-canvas, .mock-stage, .cs-mosaic, .cs-ba, .cs-compare, .md-phone-row, .md-ba, .uj-screen, .uj-annotated { margin-top: var(--s-media) !important; margin-bottom: 0 !important; }
+.cs-clip, .cs-canvas, .mock-stage, .cs-mosaic, .cs-ba, .cs-compare, .md-phone-row, .md-ba { margin-top: var(--s-media) !important; margin-bottom: 0 !important; }
 .cs-clip figcaption, .cs-canvas figcaption, figure figcaption { margin-top: 16px !important; }
 .cs-clip figcaption .label, .cs-canvas figcaption .label, figure figcaption .label { display: block; margin-bottom: 6px !important; }
 .cs-clip figcaption p:not(.label), .cs-canvas figcaption p:not(.label) { font-size: 16px !important; line-height: 1.55 !important; color: var(--subtle) !important; }
@@ -708,3 +699,41 @@ section { padding: var(--s-section) 0 !important; }
 .testimonial.in-case { margin-top: var(--s-block); padding-top: 28px; border-top: 1px solid var(--line); }
 
 .worked-grid .testimonial blockquote { font-size: clamp(18px, 1.6vw, 21px); }
+
+/* Craft: before/after pair, and the home preview */
+.cf-ba { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+.cf-ba figure { margin: 0; }
+.cf-ba img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+.cf-ba figcaption { margin-top: 10px !important; font-size: 15px; color: var(--subtle); }
+@media (max-width: 760px) { .cf-ba { grid-template-columns: 1fr; } }
+.craft-preview { border-top: 1px solid var(--line); }
+.craft-preview-head { margin-bottom: 32px; max-width: 640px; }
+.craft-preview-head h2 { font-family: var(--display) !important; font-weight: 400 !important; font-size: clamp(28px, 3vw, 40px) !important; }
+.craft-preview-head p { margin-top: 10px; font-size: 17px; color: var(--subtle); }
+.craft-preview .craft-card + .craft-card { margin-top: 48px; }
+.craft-preview-link { display: inline-flex !important; margin-top: 40px !important; }
+/* Shipped end to end: visually secondary */
+.builds-head h2 { font-family: var(--display) !important; font-weight: 400 !important; font-size: clamp(24px, 2.4vw, 32px) !important; }
+
+/* Loop videos: pause control, always reachable */
+.loop-video { position: relative; }
+.loop-video video { display: block; width: 100%; }
+.loop-video-toggle {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2;
+  font: 500 13px var(--sans); color: var(--text); background: rgba(255,255,255,.92);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+}
+.loop-video-toggle:hover { background: #fff; }
+
+/* Keyboard focus: visible on every interactive element, including whole-card links */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--rose) !important; outline-offset: 4px; }
+.tile-link:focus-visible { outline: 2px solid var(--rose) !important; outline-offset: 8px; }
+.tile-link:focus-visible .tile-title { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Skip link */
+.skip-link { position: absolute; left: 16px; top: -48px; z-index: 100; background: var(--text); color: var(--base); padding: 10px 14px; border-radius: 4px; font-size: 14px; }
+.skip-link:focus { top: 12px; }
+#content:focus { outline: none; }
+
+/* Contrast: secondary text reaches 4.5:1 on the grey panels too */
+:root { --muted: #65645f; }

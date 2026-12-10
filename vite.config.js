@@ -8,10 +8,13 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 
 // After build, write dist/<route>/index.html with that route's title, description, canonical and Open Graph tags.
 function prerenderHead() {
+  let ssr = false
   return {
     name: 'prerender-head',
     apply: 'build',
+    configResolved(config) { ssr = !!config.build.ssr },
     closeBundle() {
+      if (ssr) return
       const base = readFileSync(resolve('dist/index.html'), 'utf8')
       for (const [path, r] of Object.entries(routes)) {
         const url = `${SITE_URL}${path === '/' ? '/' : path}`

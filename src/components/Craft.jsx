@@ -1,7 +1,7 @@
 import Reveal from './Reveal'
 
-// Interface craft: evidence from real products. A Nextlar dashboard component, UIRAJARR crops (demo data),
-// tokens from the Med.co Figma library, and live City Furnace screens.
+// Interface craft: evidence from real products. A Nextlar dashboard component, the Med.co Figma library,
+// MyClinic360 before/after screens, and live City Furnace screens.
 const img = (f) => `${import.meta.env.BASE_URL}images/${f}`
 
 // Med.co design system (Figma). Only values visible in the file.
@@ -10,12 +10,6 @@ const themes = [
   { name: 'Doctor', value: '#123F37' },
 ]
 
-const a11y = [
-  { src: 'craft-uj-a11y-label.webp', title: 'Visible labels', text: 'Labels sit above the field, with a required marker. Never placeholder-only.' },
-  { src: 'craft-uj-a11y-option.webp', title: 'Not color alone', text: 'Selection shows a check, a tinted background and a stronger border.' },
-  { src: 'craft-uj-a11y-notice.webp', title: 'Icon plus text', text: 'Status notices pair an icon with words and name the data source.' },
-  { src: 'craft-uj-a11y-actions.webp', title: 'Clear actions', text: 'Large targets, one filled primary action, the secondary kept visible but quieter.' },
-]
 
 export default function Craft() {
   return (
@@ -23,7 +17,7 @@ export default function Craft() {
       {/* 1 Anatomy */}
       <Reveal className="craft-card wide">
         <div className="craft-copy">
-          <p className="label">01 · Component anatomy</p>
+          <p className="label">Component anatomy</p>
           <p className="craft-desc">Reusable components structured around hierarchy, clarity, and predictable behavior.</p>
           <p className="craft-note">Nextlar dashboard, daily nudge card.</p>
         </div>
@@ -37,25 +31,12 @@ export default function Craft() {
         </ol>
       </Reveal>
 
-      {/* 2 States */}
-      <Reveal className="craft-card wide">
-        <div className="craft-copy">
-          <p className="label">02 · States</p>
-          <p className="craft-desc">Every interaction is designed beyond the default state.</p>
-          <p className="craft-note">Med.co design system in Figma, field component.</p>
-        </div>
-        <figure className="cf-shot"><img src={img('craft-medco-field-states.png')} alt="Med.co field component in empty, filled, focus, error and disabled states" loading="lazy" /></figure>
-        <ul className="cf-a11y">
-          <li><b>Empty, filled, focus</b><span>Focus uses a 2px border, so it never depends on color alone.</span></li>
-          <li><b>Error</b><span>Red border plus an icon and a message under the field.</span></li>
-          <li><b>Disabled</b><span>Muted fill and text, clearly not interactive.</span></li>
-        </ul>
-      </Reveal>
+      <CraftStates />
 
       {/* 3 Tokens */}
       <Reveal className="craft-card">
         <div className="craft-copy">
-          <p className="label">03 · Tokens</p>
+          <p className="label">Tokens</p>
           <p className="craft-desc">Consistent tokens create a scalable visual language across the product.</p>
           <p className="craft-note">
             Med.co design system in Figma. Two profiles, one system: patient and physician share every component and
@@ -78,7 +59,7 @@ export default function Craft() {
       {/* 4 Responsiveness */}
       <Reveal className="craft-card">
         <div className="craft-copy">
-          <p className="label">04 · Responsiveness</p>
+          <p className="label">Responsiveness</p>
           <p className="craft-desc">Layouts adapt to context, screen size, and task priority rather than simply shrinking.</p>
           <p className="craft-note">City Furnace, live site I designed and built.</p>
         </div>
@@ -93,25 +74,50 @@ export default function Craft() {
         </ul>
       </Reveal>
 
-      {/* 5 Accessibility */}
-      <Reveal className="craft-card wide">
-        <div className="craft-copy">
-          <p className="label">05 · Accessibility</p>
-          <p className="craft-desc">
-            Accessibility is considered through contrast, hierarchy, labels, focus states, and usable touch targets.
-          </p>
-          <p className="craft-note">UIRAJARR accreditation flow. Demonstration data.</p>
-        </div>
-        <ul className="cf-a11y-shots">
-          {a11y.map((a) => (
-            <li key={a.title}>
-              <figure className="cf-shot"><img src={img(a.src)} alt={`UIRAJARR example: ${a.title.toLowerCase()}`} loading="lazy" /></figure>
-              <b>{a.title}</b>
-              <span>{a.text}</span>
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+      <CraftWorkflow />
     </div>
+  )
+}
+
+// Field states from the Med.co design system.
+export function CraftStates() {
+  return (
+      <Reveal className="craft-card wide">
+      <div className="craft-copy">
+        <p className="label">States</p>
+        <p className="craft-desc">Every interaction is designed beyond the default state.</p>
+        <p className="craft-note">Med.co design system in Figma, field component.</p>
+      </div>
+      <figure className="cf-shot"><img src={img('craft-medco-field-states.png')} alt="Med.co field component in empty, filled, focus, error and disabled states" loading="lazy" /></figure>
+      <ul className="cf-a11y">
+        <li><b>Empty, filled, focus</b><span>Focus uses a 2px border, so it never depends on color alone.</span></li>
+        <li><b>Error</b><span>Red border plus an icon and a message under the field.</span></li>
+        <li><b>Disabled</b><span>Muted fill and text, clearly not interactive.</span></li>
+      </ul>
+    </Reveal>
+
+  )
+}
+
+// Workflow simplification: MyClinic360 rescheduling before and after.
+export function CraftWorkflow() {
+  return (
+    <Reveal className="craft-card wide">
+      <div className="craft-copy">
+        <p className="label">Workflow simplification</p>
+        <p className="craft-desc">Frequent actions should happen where the user already is.</p>
+        <p className="craft-note">MyClinic360 scheduling. Rescheduling went from five steps across screens to two, inside the appointment.</p>
+      </div>
+      <div className="cf-ba">
+        <figure className="cf-shot">
+          <img src={img('mc-v1-appointment.webp')} alt="MyClinic360 version 1 appointment view, where rescheduling meant leaving for the calendar" loading="lazy" />
+          <figcaption>Before: rescheduling meant leaving the appointment for the calendar.</figcaption>
+        </figure>
+        <figure className="cf-shot">
+          <img src={img('mc-v2-appointment.webp')} alt="MyClinic360 version 2 appointment view with reschedule available in place" loading="lazy" />
+          <figcaption>After: reschedule from the appointment itself, in two steps.</figcaption>
+        </figure>
+      </div>
+    </Reveal>
   )
 }

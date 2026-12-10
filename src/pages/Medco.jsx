@@ -22,12 +22,19 @@ const chapters = [
 
 const meta = [
   { label: 'Role', value: 'Senior Product Designer' },
-  { label: 'Team', value: 'Cross-functional healthcare and engineering team' },
+  { label: 'Team', value: 'Medicine, business, product design and software engineering' },
   { label: 'Timeframe', value: 'November 2025 to June 2026' },
   { label: 'Scope', value: 'Product Strategy · UX/UI · Service Design · Conversational AI · Healthcare · Product Evolution', wide: true },
 ]
 
-const team = ['Senior Product Designer (me, the only product designer)', '2 physicians / product founders', 'Project / business stakeholder', '4 developers']
+// Core collaborators, as Rafaelle listed them. No fixed team size or ownership structure is implied.
+const team = [
+  'Dr. Thiago Barros, physician and product stakeholder',
+  'Dr. João Crispim, physician and product stakeholder',
+  'Fernando, co-founder and software developer',
+  'Jil Oliveira, front-end developer',
+  'Tassio Meneses, back-end developer',
+]
 
 const v1Capabilities = [
   'Physician registration and verification',
@@ -229,7 +236,6 @@ export default function Medco() {
             <div key={m.label} className={m.wide ? 'wide' : ''}>
               <dt>{m.label}</dt>
               <dd>{m.value}</dd>
-              {m.label === 'Team' && <ul className="cs-plain">{team.map((t) => <li key={t}>{t}</li>)}</ul>}
             </div>
           ))}
         </Reveal>
@@ -255,11 +261,17 @@ export default function Medco() {
           ))}
         </Reveal>
         <DecisionDefended
-          decision="Designing around the relationship between physician and patient, rather than treating Med.co as another messaging app. The experience needed clear boundaries, structured follow-up, and a path to continued care without requiring physicians to share their personal WhatsApp."
-          businessCase="Structured follow-up also gave physicians a way to be paid for guidance they were already giving for free on WhatsApp. I defined the business rules, payment workflow and physician payouts behind it: a 30-day telemonitoring window after each consultation, paid teleorientation beyond it, with a 15% platform commission and 85% to the physician."
+          decision="Define the payment, financial and payout rules before building on them, and keep refactoring focused on what stability and functionality required."
+          pressure="Development was moving while payment workflows, financial responsibilities and physician payouts were still unclear. The team was also dealing with the existing codebase and architectural improvements. Pushing ahead without resolving both raised the risk of inconsistent implementation, rework and delays."
+          businessCase="Payments and payouts are where the product earns money and where errors cost trust with physicians. The model I defined: a 30-day telemonitoring window after each consultation, paid teleorientation beyond it, a 15% platform commission and 85% to the physician. It had to be built on clear rules, not assumptions."
+          settled="I worked with stakeholders and developers to turn open requirements into structured workflows, functional documentation, business rules and interface designs. Financial processes were organized around payment responsibilities, transaction statuses, physician payouts and invoice requirements. On the technical side, I argued for architectural changes that served functionality, stability and maintainability. It was continuous alignment between business priorities and technical dependencies, not one meeting."
+          cost="More discovery, documentation, validation and implementation review up front. Some earlier decisions and delivery estimates had to be reassessed. I accepted that effort to avoid inconsistent business rules, avoidable rework and long-term technical debt."
         />
         <WorkingWithTeam
-          team={['2 physician founders', 'Project and business stakeholder', '4 developers']}
+          team={team}
+          prioritized="I coordinated priorities with the medical stakeholders and the engineering team and turned business requirements into tasks in Jira. Priorities weighed clinical and business value, technical dependencies, development complexity, application stability, critical functionality and release readiness. I kept requirements, design, implementation, testing and stakeholder expectations aligned."
+          disagreed="The main disagreement was how much technical refactoring to do during active development. I argued for a focused approach: the architectural changes needed for stability and functionality, without scope growth that could put essential delivery at risk. I also pushed to clarify the financial workflows and document their business rules before building them."
+          handoff="More than Figma. Developers received high-fidelity designs and interactive prototypes, business process maps and user flows, functional requirements and business rules, user stories and acceptance criteria, interaction specs, payment and financial workflow documentation, error states and edge cases, Jira tasks, and testing requirements. I stayed in through implementation: clarifying requirements, functional testing, design QA, stakeholder alignment and release validation."
         />
       </div>
 
@@ -616,9 +628,10 @@ export default function Medco() {
           <div className="cs-two">
             <Reveal className="cs-prose">
               <p>
-                As the only Product Designer on the team, I designed the Med.co experience end-to-end and also worked
-                across product management responsibilities, collaborating with two physician founders, a business
-                stakeholder, and a team of four developers.
+                As the only product designer, I designed the Med.co experience end to end and also covered business
+                analysis, product strategy, project management and quality assurance, working with physicians, the
+                co-founder and the front-end and back-end developers. I connected clinical requirements, business
+                objectives and technical implementation across the product lifecycle.
               </p>
               <p><strong>The work went beyond interface design. I was involved in defining how the product itself should evolve.</strong></p>
             </Reveal>

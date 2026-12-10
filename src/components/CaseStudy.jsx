@@ -1,3 +1,4 @@
+import LoopVideo from './LoopVideo'
 import Reveal from './Reveal'
 
 // Screenshot frame. Pass `src` to show an image.
@@ -26,7 +27,7 @@ function BrowserMockup({ src, alt, url, video, poster }) {
           <span className="mock-url">{url}</span>
         </div>
         {video
-          ? <video src={video} poster={poster} aria-label={alt} autoPlay muted loop playsInline preload="metadata" />
+          ? <LoopVideo sources={[{ src: video, type: 'video/mp4' }]} poster={poster} label={alt} />
           : <img src={src} alt={alt} loading="lazy" />}
       </div>
     </div>
@@ -90,7 +91,7 @@ export default function CaseStudy({ index, item }) {
             <span className="tile-cat">{item.category}</span>
           </span>
           <span className={`tile-img board-${item.board || 'desktop'}`}>
-            <img src={item.cover} alt={`${item.product} product screen`} />
+            <img src={item.cover} alt={item.coverAlt || `${item.product} product screen`} loading="lazy" decoding="async" />
             {item.cover2 && <img src={item.cover2} alt="" />}
           </span>
           <span className="tile-body">

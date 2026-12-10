@@ -23,7 +23,8 @@ export const cases = [
     id: 'myclinic360',
     layout: 'flagship',
     href: '/work/myclinic360',
-    cover: `${import.meta.env.BASE_URL}images/myclinic360-home.jpg`, board: 'desktop',
+    cover: `${import.meta.env.BASE_URL}images/myclinic360-home-1600.webp`, board: 'desktop',
+    coverAlt: 'MyClinic360 home: today\'s next appointment, items that need attention and the day\'s agenda',
     category: 'Healthcare SaaS',
     product: 'MyClinic360',
     story: 'The brief was a questionnaire library. Research showed a fragmented clinical workflow. I designed the platform instead.',
@@ -47,7 +48,8 @@ export const cases = [
     id: 'medico',
     layout: 'split',
     href: '/work/medco',
-    cover: `${import.meta.env.BASE_URL}images/medco-home-after.webp`, board: 'phone', cover2: `${import.meta.env.BASE_URL}images/medco-physician-home.webp`,
+    cover: `${import.meta.env.BASE_URL}images/medco-home-after.webp`, board: 'phone',
+    coverAlt: 'Med.co patient home with talk to a physician now as the main action, recent appointments and the physician list', cover2: `${import.meta.env.BASE_URL}images/medco-physician-home.webp`,
     category: 'Digital Health / Telemonitoring',
     product: 'Med.co',
     story: 'Physicians were giving patients their personal WhatsApp. I designed a dedicated space for follow-up, then helped it grow into a care experience.',
@@ -79,27 +81,7 @@ export const cases = [
       'Functional Product Implementation',
     ],
   },
-  {
-    id: 'uirajarr',
-    hidden: true, // removed from the portfolio by Rafaelle (2026-12)
-    layout: 'split',
-    href: '/work/uirajarr',
-    cover: `${import.meta.env.BASE_URL}images/uj-new-request.webp`, board: 'desktop',
-    category: 'GovTech · Public Sector',
-    product: 'UIRAJARR · TJRR',
-    story: 'Government travel ran on paper, email and SEI. I mapped the whole process and turned it into one traceable workflow.',
-    brief: 'Court travel ran on paper, email, and SEI. As product designer and systems analyst, I mapped the whole process and turned requests, approvals, bidding, and audit into one traceable workflow.',
-    results: ['1st place in Stage 1 of the TJRR Innovation Award, 9.85 score', 'Competition in progress'],
-    title: 'Transforming a fragmented public-sector travel workflow into a traceable digital system.',
-    summary:
-      'A multi-role product for the Court of Justice of Roraima, covering travel requests, agency accreditation, sealed bidding windows, ticket issuance, and audit.',
-    role: 'Product Designer',
-    impactLabel: 'Product impact',
-    impact: 'Reduced process fragmentation by centralizing requests, approvals, bidding, ticket issuance, and auditability in one workflow.',
-    status: 'Competition in progress',
-    statement: '1st place in Stage 1 of the 5th TJRR Innovation Award, with a 9.85 score.',
-    capabilities: ['Process Mapping', 'Business Analysis', 'Systems Analysis', 'Role-Based UX', 'Workflow Design', 'UX/UI'],
-  },
+
   {
     id: 'entre-nos',
     hidden: true, // temporarily hidden from Selected work
@@ -197,8 +179,7 @@ export const experience = [
     ],
     clients: [
       { name: 'MyClinic360', href: '/work/myclinic360', team: '5-person team: me, 2 developers, a pelvic physiotherapy specialist, a business stakeholder' },
-      { name: 'Med.co', href: '/work/medco', team: 'Only product designer, with 2 physician founders, a business stakeholder and 4 developers' },
-      // removed: UIRAJARR · TJRR
+      { name: 'Med.co', href: '/work/medco', team: 'Only product designer, working with physician stakeholders, the co-founder and the front-end and back-end developers' },
     ],
     track: 'ux',
   },
@@ -297,9 +278,11 @@ export const education = [
   { name: 'Faculdade de Ciências Tecnológicas de Fortaleza', org: null, year: '2001 to 2004' },
 ]
 
-export const testimonials = [
+// Only testimonials with approved: true are shown on the site.
+export const allTestimonials = [
   {
     project: 'myclinic360',
+    approved: true,
     name: 'Dr. Dyely Campos',
     role: 'Co-founder of MyClinic360 · Pelvic Health Physiotherapy Specialist',
     quote: [
@@ -310,8 +293,9 @@ export const testimonials = [
   },
   {
     project: 'medco',
+    approved: false, // waiting for Fernando's final approval before publication
     name: 'Fernando',
-    role: 'Software Developer · Med.co',
+    role: 'Co-founder and Software Developer · Med.co',
     quote: [
       'Working with Rafaelle on Med.co made our development process much more organized and efficient. Her detailed documentation and ability to map complex business processes gave us a clear understanding of what needed to be built and why.',
       'As a developer, I particularly appreciated how she managed evolving requirements and project changes, helping us avoid unnecessary rework and maintain focus throughout development.',
@@ -333,3 +317,5 @@ export const companies = [
   { name: 'Maysfield Appliances', note: 'Client' },
   { name: 'Nextlar', href: 'https://nextlar.app/', note: 'Own product' },
 ]
+
+export const testimonials = allTestimonials.filter((t) => t.approved)

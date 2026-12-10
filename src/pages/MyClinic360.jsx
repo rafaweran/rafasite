@@ -26,7 +26,6 @@ const meta = [
   { label: 'Scope', value: 'Research · Product Strategy · Information Architecture · UX/UI · Usability Testing · Product Management · Product Evolution' },
 ]
 
-const team = ['Senior Product Designer (me)', '2 Developers', 'Pelvic physiotherapy specialist', 'Business stakeholder']
 
 const fragments = ['Generic clinic software', 'Paper questionnaires', 'Separate clinical records', "Different parts of the professional's workflow"]
 
@@ -216,7 +215,6 @@ export default function MyClinic360() {
             <div key={m.label} className={m.label === 'Scope' ? 'wide' : ''}>
               <dt>{m.label}</dt>
               <dd>{m.value}</dd>
-              {m.label === 'Team' && <ul className="cs-plain">{team.map((t) => <li key={t}>{t}</li>)}</ul>}
             </div>
           ))}
         </Reveal>
