@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 export default function LoopVideo({ sources, poster, label, rate = 1, href, linkLabel, className = '' }) {
   const ref = useRef(null)
   const [playing, setPlaying] = useState(false)
+  const [near, setNear] = useState(false)
 
   // Load and play only while on screen, so off-screen videos cost nothing.
   useEffect(() => {
@@ -12,13 +13,16 @@ export default function LoopVideo({ sources, poster, label, rate = 1, href, link
     if (!v) return
     v.defaultPlaybackRate = rate
     v.playbackRate = rate
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // The poster loads only when the video gets close to the screen.
+    const nearIo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); nearIo.disconnect() } }, { rootMargin: '600px' })
+    nearIo.observe(v)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => nearIo.disconnect()
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { if (!v.dataset.userPaused) v.play().catch(() => {}) }
       else v.pause()
     }, { threshold: 0.25 })
     io.observe(v)
-    return () => io.disconnect()
+    return () => { io.disconnect(); nearIo.disconnect() }
   }, [rate])
 
   const toggle = () => {
@@ -29,7 +33,7 @@ export default function LoopVideo({ sources, poster, label, rate = 1, href, link
 
   const video = (
     <video
-      ref={ref} poster={poster} muted loop playsInline preload="none"
+      ref={ref} poster={near ? poster : undefined} muted loop playsInline preload="none"
       aria-label={href ? undefined : label} aria-hidden={href ? 'true' : undefined}
       onPlay={(e) => { e.currentTarget.playbackRate = rate; setPlaying(true) }}
       onPause={() => setPlaying(false)}

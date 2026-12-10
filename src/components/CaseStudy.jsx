@@ -92,7 +92,7 @@ export default function CaseStudy({ index, item }) {
           </span>
           <span className={`tile-img board-${item.board || 'desktop'}`}>
             <img src={item.cover} alt={item.coverAlt || `${item.product} product screen`} loading="lazy" decoding="async" />
-            {item.cover2 && <img src={item.cover2} alt="" />}
+            {item.cover2 && <img src={item.cover2} alt="" loading="lazy" decoding="async" />}
           </span>
           <span className="tile-body">
             <span className="tile-title">{item.title}</span>
