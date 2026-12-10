@@ -584,7 +584,7 @@ export default function Medco() {
           {blueprint.map((l) => (
             <div key={l.lane} className="md-bp-lane" role="row">
               <p className="md-bp-name" role="rowheader">{l.lane}</p>
-              <ol role="cell">{l.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+              <div role="cell"><ol>{l.steps.map((s) => <li key={s}>{s}</li>)}</ol></div>
             </div>
           ))}
         </Reveal>

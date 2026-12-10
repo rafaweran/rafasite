@@ -737,3 +737,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px s
 
 /* Contrast: secondary text reaches 4.5:1 on the grey panels too */
 :root { --muted: #65645f; }
+
+/* Above-the-fold content is never hidden by the entrance animation (fast first paint, LCP) */
+.js .hero .reveal, .js .cs-hero .reveal, .js .ex-hero .reveal, .js .ab-hero .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
