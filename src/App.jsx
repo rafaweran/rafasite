@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import Reveal from './components/Reveal'
 import CaseStudy from './components/CaseStudy'
 import HireActions from './components/HireActions'
+import Testimonial from './components/Testimonial'
 import MyClinic360 from './pages/MyClinic360'
 import Medco from './pages/Medco'
 import About from './pages/About'
@@ -42,7 +43,7 @@ function Hero() {
     <header className="hero wrap hero-grid">
       <div className="hero-text">
         <Reveal as="p" className="hero-role">Senior Product Designer · Product Strategy · Front-end Implementation</Reveal>
-        <Reveal as="h1" className="hero-line">I turn complex problems into products that <em>work</em>.</Reveal>
+        <Reveal as="h1" className="hero-line">I take a business problem to a working interface, <em>end to end</em>.</Reveal>
         <Reveal as="p" className="hero-sub">I work from the business goal to the shipped screen: research, product direction, interface design, and the front-end that developers build on. Fifteen years in technology, ten in product design.</Reveal>
         <Reveal as="p" className="hero-meta">Senior Product Designer · Edmonton, Canada · Originally from Brazil · {profile.workEligibility}</Reveal>
       </div>
@@ -80,13 +81,8 @@ function WorkedWith() {
     <section id="worked-with" className="worked">
       <div className="wrap">
         <Reveal as="p" className="sec-label">Kind words</Reveal>
-        <div className="worked-grid">
-          {testimonials.map((t) => (
-            <Reveal as="figure" key={t.name}>
-              <blockquote>{t.quote}</blockquote>
-              <figcaption><b>{t.name}</b><span>{t.role}</span></figcaption>
-            </Reveal>
-          ))}
+        <div className={testimonials.length > 1 ? 'worked-grid' : ''}>
+          {testimonials.map((t) => <Testimonial key={t.name} t={t} />)}
         </div>
       </div>
     </section>
@@ -119,8 +115,8 @@ function Home() {
         </div>
       </section>
 
-      <Approach />
       <WorkedWith />
+      <Approach />
 
       <section id="builds" className="builds-sec">
         <div className="wrap">

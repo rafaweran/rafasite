@@ -1,6 +1,8 @@
 import Reveal from '../components/Reveal'
 import { CaseResult, DecisionDefended, WorkingWithTeam } from '../components/CaseBrief'
 import CaseCta from '../components/CaseCta'
+import Testimonial from '../components/Testimonial'
+import { testimonials } from '../data'
 
 // Privacy: screenshots must use fictional demo data only (no real patients, records, exams, or physician data).
 
@@ -692,6 +694,7 @@ export default function Medco() {
             </p>
           </Reveal>
         </div>
+        {testimonials.filter((t) => t.project === 'medco').map((t) => <Testimonial key={t.name} t={t} className="in-case" />)}
       </Chapter>
 
       <section className="cs-end">

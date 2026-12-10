@@ -1,5 +1,7 @@
 import Reveal from '../components/Reveal'
-import { CaseResult, DecisionDefended, WorkingWithTeam, Pending } from '../components/CaseBrief'
+import { CaseResult, DecisionDefended, WorkingWithTeam } from '../components/CaseBrief'
+import Testimonial from '../components/Testimonial'
+import { testimonials } from '../data'
 import CaseCta from '../components/CaseCta'
 import { Shot, BrowserMockup } from '../components/CaseStudy'
 
@@ -634,6 +636,7 @@ export default function MyClinic360() {
           </p>
           <p>The product continues to change as new needs emerge and professionals use it in real clinical environments.</p>
         </Reveal>
+        {testimonials.filter((t) => t.project === 'myclinic360').map((t) => <Testimonial key={t.name} t={t} className="in-case" />)}
 
       </Chapter>
 

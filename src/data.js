@@ -297,7 +297,28 @@ export const education = [
   { name: 'Faculdade de Ciências Tecnológicas de Fortaleza', org: null, year: '2001 to 2004' },
 ]
 
-export const testimonials = []
+export const testimonials = [
+  {
+    project: 'myclinic360',
+    name: 'Dr. Dyely Campos',
+    role: 'Co-founder of MyClinic360 · Pelvic Health Physiotherapy Specialist',
+    quote: [
+      'Rafaelle has played a fundamental role in the development of MyClinic360 from its initial concept to its ongoing evolution. What began as a simple idea gradually became a comprehensive clinical management platform through her ability to understand our needs and translate them into meaningful product solutions.',
+      'Her attention to usability and commitment to creating an intuitive experience have made a significant difference. The consistently positive feedback I receive from my students and fellow physiotherapists reinforces the value of her work.',
+      'I am extremely pleased with her contribution and the role she continues to play in the evolution of MyClinic360.',
+    ],
+  },
+  {
+    project: 'medco',
+    name: 'Fernando',
+    role: 'Software Developer · Med.co',
+    quote: [
+      'Working with Rafaelle on Med.co made our development process much more organized and efficient. Her detailed documentation and ability to map complex business processes gave us a clear understanding of what needed to be built and why.',
+      'As a developer, I particularly appreciated how she managed evolving requirements and project changes, helping us avoid unnecessary rework and maintain focus throughout development.',
+      'What sets Rafaelle apart is her ability to connect business needs with technical implementation. Having someone who understands both sides made our collaboration smoother and the entire development process more efficient.',
+    ],
+  },
+]
 
 // Companies and clients, for the Experience page. Text wordmarks until logo files are provided. No invented URLs.
 export const companies = [
