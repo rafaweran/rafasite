@@ -1,5 +1,5 @@
 import Reveal from '../components/Reveal'
-import Ownership from '../components/Ownership'
+import { CaseResult, DecisionDefended, WorkingWithTeam, Pending } from '../components/CaseBrief'
 import CaseCta from '../components/CaseCta'
 import { Shot } from '../components/CaseStudy'
 
@@ -180,6 +180,16 @@ export default function Uirajarr() {
         </Reveal>
       </header>
 
+      <CaseResult
+        problem="Court travel ran on paper, email and SEI, so no one could see a request's status, owner or audit trail in one place."
+        role="Product designer and systems analyst in a 4-person team, owning process mapping, requirements and UX/UI."
+        changed={[
+          '1st place in Stage 1 of the 5th TJRR Innovation Award, 9.85 score',
+          <Pending key="p">a result number with unit, or the metric to measure next (this is a competition prototype)</Pending>,
+        ]}
+        timeframe={<Pending>project period</Pending>}
+      />
+
       <div className="wrap">
         <Reveal className="uj-screen hero">
           <div className="mock-bar" aria-hidden="true">
@@ -206,10 +216,19 @@ export default function Uirajarr() {
             </a>
           ))}
         </Reveal>
-        <Ownership
-          owned={<p>Process mapping, requirements definition, UX/UI design, role-based flows, prototyping, and the translation of complex business rules into a clear digital experience.</p>}
-          decision={<p>Structuring the product around role-based workflows and traceability instead of reproducing the existing fragmented process screen by screen. The goal was to simplify the journey while preserving accountability, approvals, exceptions, and audit history.</p>}
-          team={['2 developers', 'Business specialist']} impactLabel="Product impact" impact={<p>Reduced process fragmentation by centralizing requests, approvals, bidding, ticket issuance, and auditability in one workflow.</p>} />
+        <DecisionDefended
+          decision="Structuring the product around role-based workflows and traceability instead of reproducing the existing fragmented process screen by screen. The goal was to simplify the journey while preserving accountability, approvals, exceptions, and audit history."
+          pressure={<Pending>who wanted the opposite, and why</Pending>}
+          businessCase={<Pending>the argument in business terms, not usability</Pending>}
+          settled={<Pending>how the alignment happened</Pending>}
+          cost={<Pending>what was left out because of this choice</Pending>}
+        />
+        <WorkingWithTeam
+          team={['2 developers', 'Business specialist']}
+          prioritized={<Pending>how work entered the queue and who decided</Pending>}
+          disagreed={<Pending>one real disagreement and how it ended</Pending>}
+          handoff={<Pending>what developers received from me</Pending>}
+        />
       </div>
 
       {/* 01 Challenge + current state */}

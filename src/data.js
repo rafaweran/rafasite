@@ -1,13 +1,13 @@
 export const profile = {
   name: 'Rafaelle Weran',
-  role: 'Design Engineer',
+  role: 'Senior Product Designer',
   headline: 'Turning complex product problems into clear, intuitive and human experiences.',
   location: 'Edmonton, Canada · Remote worldwide',
   workEligibility: 'Eligible to work in Canada',
   email: 'rafaelle.rodrigues@gmail.com',
   // CV: drop the PDF at public/rafaelle-weran-cv.pdf and set resumeReady to true.
   resume: '/rafaelle-weran-cv.pdf',
-  resumeReady: false,
+  resumeReady: false, // CV PDF kept out until it matches the site (headline, dates)
   linkedin: 'https://www.linkedin.com/in/rafaweran/',
 }
 
@@ -48,14 +48,14 @@ export const cases = [
     layout: 'split',
     href: '/work/medco',
     cover: `${import.meta.env.BASE_URL}images/medco-home-after.webp`, board: 'phone', cover2: `${import.meta.env.BASE_URL}images/medco-physician-home.webp`,
-    category: 'Digital Health / Telemedicine',
+    category: 'Digital Health / Telemonitoring',
     product: 'Med.co',
     story: 'Physicians were giving patients their personal WhatsApp. I designed a dedicated space for follow-up, then helped it grow into a care experience.',
     brief: 'Physicians were sharing their personal WhatsApp with patients. As the only product designer, I designed a dedicated follow-up channel, then helped the product grow into a broader care experience.',
-    results: ['V1 delivered and in use', 'V2 entering launch', 'Explorations in AI-assisted intake and teleorientation'],
+    results: ['25 core product workflows defined and documented', 'Telemonitoring and paid teleorientation service models', '15% platform commission, 85% physician payout'],
     title: 'Designing a structured physician-patient communication and care experience.',
     summary:
-      'A digital health experience created to improve communication between physicians and patients, later exploring AI-assisted intake, teleorientation, and telemedicine.',
+      'A digital health experience created to improve communication between physicians and patients, later exploring AI-assisted intake, telemonitoring, and paid teleorientation.',
     role: 'Senior Product Designer',
     impactLabel: 'Product evolution',
     impact: 'What began as a structured post-consultation channel evolved into a broader healthcare service concept, exploring AI-assisted intake, teleorientation, and more structured patient access to physicians.',
@@ -81,6 +81,7 @@ export const cases = [
   },
   {
     id: 'uirajarr',
+    hidden: true, // removed from the portfolio by Rafaelle (2026-12)
     layout: 'split',
     href: '/work/uirajarr',
     cover: `${import.meta.env.BASE_URL}images/uj-new-request.webp`, board: 'desktop',
@@ -190,14 +191,14 @@ export const experience = [
     start: 2024.75,
     end: null,
     place: 'Edmonton, Canada · Remote',
-    kind: 'Consulting, embedded in client product teams',
+    kind: 'Embedded in client product teams',
     lines: [
-      'Contracted by product teams to lead product design, working inside each client team from discovery to delivery.',
+      'Client product teams contract me to lead product design from inside the team, not from outside it. I join their rituals, work with their developers and stakeholders, and own design from discovery to delivery.',
     ],
     clients: [
       { name: 'MyClinic360', href: '/work/myclinic360', team: '5-person team: me, 2 developers, a pelvic physiotherapy specialist, a business stakeholder' },
       { name: 'Med.co', href: '/work/medco', team: 'Only product designer, with 2 physician founders, a business stakeholder and 4 developers' },
-      { name: 'UIRAJARR · TJRR', href: '/work/uirajarr', team: '4-person team: me as product designer and systems analyst, 2 developers, a business specialist' },
+      // removed: UIRAJARR · TJRR
     ],
     track: 'ux',
   },
@@ -306,7 +307,6 @@ export const companies = [
   { name: 'Farmácias Pague Menos', note: 'Employer' },
   { name: 'MyClinic360', href: '/work/myclinic360', note: 'Client' },
   { name: 'Med.co', href: '/work/medco', note: 'Client' },
-  { name: 'TJRR', href: '/work/uirajarr', note: 'Client' },
   { name: 'Entre Nós', href: 'https://www.entrenos.ca/', note: 'Client' },
   { name: 'City Furnace', href: 'https://www.cfmmechanical.ca/', note: 'Client' },
   { name: 'Maysfield Appliances', note: 'Client' },

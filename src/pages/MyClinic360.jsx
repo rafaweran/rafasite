@@ -1,5 +1,5 @@
 import Reveal from '../components/Reveal'
-import Ownership from '../components/Ownership'
+import { CaseResult, DecisionDefended, WorkingWithTeam, Pending } from '../components/CaseBrief'
 import CaseCta from '../components/CaseCta'
 import { Shot, BrowserMockup } from '../components/CaseStudy'
 
@@ -193,6 +193,17 @@ export default function MyClinic360() {
         </Reveal>
       </header>
 
+      <CaseResult
+        problem="A standalone questionnaire library would have added another disconnected tool to an already fragmented clinical workflow, limiting its commercial viability and competitive differentiation."
+        role="Senior Product Designer leading end-to-end product discovery, business analysis, product strategy, UX/UI design, and technical delivery within a five-person cross-functional team."
+        changed={[
+          '300+ registered healthcare professionals',
+          '60% reduction in scheduling workflow steps, from five to two',
+          '738 prospective customers recorded in the lead pipeline as of October 2026',
+        ]}
+        timeframe="February 2025 to present"
+      />
+
       <div className="wrap">
         <Reveal>
           <BrowserMockup src={`${import.meta.env.BASE_URL}images/myclinic360-home.jpg`} alt="MyClinic360 home dashboard" url="myclinic360" />
@@ -218,11 +229,18 @@ export default function MyClinic360() {
             </a>
           ))}
         </Reveal>
-        <Ownership
-          owned={<p>End-to-end product design, from research and product definition to flows, information architecture, interface design, prototyping, usability testing, and ongoing product evolution.</p>}
+        <DecisionDefended
+          decision="Expanding the MVP beyond specialized questionnaires. Research showed that physiotherapists already depended on generic clinic systems, so a questionnaire-only product would not solve the real workflow problem."
+          pressure="The concept came from the founder, a pelvic health physiotherapy specialist: a platform for more than 20 specialized clinical questionnaires. Keeping that scope was the simpler path. During discovery I started to question whether a standalone questionnaire tool could hold up as a business."
+          businessCase="Physiotherapists already paid for generic practice software. A questionnaire tool would be one more subscription to justify, easy to cancel, and dependent on other systems to finish the workflow. I proposed a specialized practice management platform where the questionnaires are the differentiator, not the whole product, so it could replace the generic tool instead of sitting next to it. That is a stronger base for a subscription business."
+          settled="I mapped the full professional journey with the physiotherapists in research, from registration and scheduling to assessment and follow-up, and used it to show that the problem was the fragmented workflow, not the forms. The MVP changed from a questionnaire tool to an integrated platform, kept to the smallest scope that could deliver clinical and commercial value."
+          cost="A much larger first version: more business rules, a broader data model, clinical and administrative flows that had to connect, more testing, and stricter handling of health data. The MVP took about nine months to design, build and launch, with more upfront investment and delivery risk."
+        />
+        <WorkingWithTeam
           team={['2 developers', 'Pelvic physiotherapy specialist', 'Business stakeholder']}
-          decision={<p>Expanding the MVP beyond specialized questionnaires. Research showed that physiotherapists already depended on generic clinic systems, so a questionnaire-only product would not solve the real workflow problem.</p>}
-          impact={<p>Continuous user feedback after launch became a key input for improving navigation, clinical workflows, and feature prioritization.</p>}
+          prioritized="I set weekly priorities with the business stakeholders, the pelvic health specialist and the developers. Requests and user feedback were refined in Trello, then turned into development tasks in Jira. I ran backlog refinement and helped define each cycle by clinical impact, business value, technical dependencies and delivery risk."
+          disagreed="New business requests kept arriving mid-cycle, often while the team was building essential clinical questionnaires. I pushed back on adding them, because the context switching would delay committed features and raise delivery risk. We agreed that non-critical requests wait in the backlog, and the cycle only breaks for critical bugs, outages or anything that stops users from finishing essential tasks."
+          handoff="Figma files with reusable components, annotated flows, responsive layouts and interaction specs, plus business rules, functional requirements and acceptance criteria in Jira. I stayed in through implementation: clarifying requirements, reviewing builds in staging, running design QA and functional tests, and validating each release before production."
         />
       </div>
 
@@ -677,7 +695,7 @@ export default function MyClinic360() {
           <a href="/work/medco" className="cs-next-link">
             <span className="label">Next project</span>
             <span className="cs-next-name">Med.co <span aria-hidden="true">→</span></span>
-            <span className="cs-next-cat">Digital Health / Telemedicine</span>
+            <span className="cs-next-cat">Digital Health / Telemonitoring</span>
           </a>
           <a href="/#work" className="cs-back">← Back to selected work</a>
         </div>

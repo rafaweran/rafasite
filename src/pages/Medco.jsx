@@ -1,5 +1,5 @@
 import Reveal from '../components/Reveal'
-import Ownership from '../components/Ownership'
+import { CaseResult, DecisionDefended, WorkingWithTeam } from '../components/CaseBrief'
 import CaseCta from '../components/CaseCta'
 
 // Privacy: screenshots must use fictional demo data only (no real patients, records, exams, or physician data).
@@ -11,17 +11,17 @@ const chapters = [
   { id: 'expansion', label: 'Expansion' },
   { id: 'shift', label: 'Product shift' },
   { id: 'ai', label: 'AI-assisted intake' },
-  { id: 'care', label: 'Teleorientation & telemedicine' },
+  { id: 'care', label: 'Telemonitoring & teleorientation' },
   { id: 'service', label: 'Service design' },
   { id: 'evolution', label: 'Evolution' },
-  { id: 'status', label: 'Launch' },
+  { id: 'status', label: 'V2' },
   { id: 'learnings', label: 'Learnings' },
 ]
 
 const meta = [
   { label: 'Role', value: 'Senior Product Designer' },
   { label: 'Team', value: 'Cross-functional healthcare and engineering team' },
-  { label: 'Status', value: 'Currently launching and being expanded' },
+  { label: 'Timeframe', value: 'November 2025 to June 2026' },
   { label: 'Scope', value: 'Product Strategy · UX/UI · Service Design · Conversational AI · Healthcare · Product Evolution', wide: true },
 ]
 
@@ -52,7 +52,7 @@ const v2Journey = [
   'Information is structured',
   'System identifies a physician profile relevant to the reported need',
   'Patient is matched with an appropriate physician',
-  'Teleorientation or telemedicine continues according to the situation',
+  'Telemonitoring or paid teleorientation continues according to the situation',
 ]
 
 const aiRole = [
@@ -67,7 +67,7 @@ const blueprint = [
   { lane: 'Patient', steps: ['Reports need', 'Answers contextual questions', 'Reviews / continues', 'Connects with physician'] },
   { lane: 'AI layer', steps: ['Collects context', 'Structures information', 'Supports matching'] },
   { lane: 'Platform', steps: ['Identifies relevant physician profile', 'Creates connection', 'Maintains communication context'] },
-  { lane: 'Physician', steps: ['Receives structured patient context', 'Reviews information', 'Provides teleorientation or telemedicine'] },
+  { lane: 'Physician', steps: ['Receives structured patient context', 'Reviews information', 'Provides telemonitoring or paid teleorientation'] },
 ]
 
 const verification = [
@@ -84,7 +84,7 @@ const evolution = [
   { label: 'V2', text: 'Patient-initiated journey', key: true },
   { label: 'V2', text: 'AI-assisted intake', key: true },
   { label: 'V2', text: 'Physician matching', key: true },
-  { label: 'Direction', text: 'Teleorientation + telemedicine', key: true },
+  { label: 'Direction', text: 'Telemonitoring + paid teleorientation', key: true },
 ]
 
 const roleItems = [
@@ -186,14 +186,14 @@ export default function Medco() {
             <span className="case-num">02</span>
             <span>Med.co</span>
             <span className="dot">·</span>
-            <span className="case-cat">Digital Health · Teleorientation · Telemedicine</span>
+            <span className="case-cat">Digital Health · Telemonitoring · Teleorientation</span>
           </Reveal>
           <Reveal as="h1">
             Designing a clearer path from patient need to the right medical care.
           </Reveal>
           <Reveal className="cs-prose cs-intro">
             <p>
-              Med.co is a digital health product designed to support teleorientation and telemedicine while creating
+              Med.co is a digital health product designed to support post-consultation telemonitoring and paid teleorientation while creating
               a more structured relationship between physicians and patients.
             </p>
             <p>
@@ -208,6 +208,19 @@ export default function Medco() {
         </Reveal>
       </header>
 
+      <CaseResult
+        problem="Physicians relied on personal WhatsApp accounts for post-consultation communication, creating fragmented clinical information, unclear professional boundaries, unstructured patient follow-up, and no defined monetization model for additional medical guidance."
+        role="Senior Product Designer and sole designer within a cross-functional team, leading product discovery, business analysis, product strategy, UX/UI design, business process modelling, backlog management, developer handoff, and quality assurance."
+        changedLabel="What I defined"
+        changed={[
+          '25 core product workflows defined and documented',
+          'A structured 30-day post-consultation monitoring model',
+          'Two distinct service models: telemonitoring and paid teleorientation',
+          'A monetization model with a 15% platform commission and 85% physician payout',
+        ]}
+        timeframe="November 2025 to June 2026"
+      />
+
       <div className="wrap">
         <Reveal as="dl" className="cs-meta">
           {meta.map((m) => (
@@ -219,23 +232,32 @@ export default function Medco() {
           ))}
         </Reveal>
 
-        <Reveal as="div" role="navigation" className="cs-arc" aria-label="Project chapters">
-          {chapters.map((c, i) => (
-            <a key={c.id} href="/work/medco" onClick={(e) => {
-              e.preventDefault()
-              document.getElementById(`md-${c.id}`)?.scrollIntoView({ behavior: 'smooth' })
-            }}>
-              <span>{String(i + 1).padStart(2, '0')}</span>{c.label}
-              {EXPLORATION.includes(c.id) && <em className="md-explore-dot" aria-label="exploration"> ·&nbsp;exploration</em>}
-            </a>
+        <Reveal as="nav" className="cs-arc-groups" aria-label="Project chapters">
+          {[
+            { name: 'Delivered', items: chapters.filter((c) => !EXPLORATION.includes(c.id)) },
+            { name: 'Product exploration', items: chapters.filter((c) => EXPLORATION.includes(c.id)) },
+          ].map((g) => (
+            <div key={g.name} className="cs-arc-group">
+              <p className="cs-arc-name">{g.name}</p>
+              <div className="cs-arc">
+                {g.items.map((c) => (
+                  <a key={c.id} href="/work/medco" onClick={(e) => {
+                    e.preventDefault()
+                    document.getElementById(`md-${c.id}`)?.scrollIntoView({ behavior: 'smooth' })
+                  }}>
+                    <span>{String(chapters.indexOf(c) + 1).padStart(2, '0')}</span>{c.label}
+                  </a>
+                ))}
+              </div>
+            </div>
           ))}
         </Reveal>
-        <Ownership
-          owned={<p>End-to-end product design for Med.co, from problem framing and user flows to information architecture, UX/UI, prototyping, service design, and product evolution.</p>}
+        <DecisionDefended
+          decision="Designing around the relationship between physician and patient, rather than treating Med.co as another messaging app. The experience needed clear boundaries, structured follow-up, and a path to continued care without requiring physicians to share their personal WhatsApp."
+          businessCase="Structured follow-up also gave physicians a way to be paid for guidance they were already giving for free on WhatsApp. I defined the business rules, payment workflow and physician payouts behind it: a 30-day telemonitoring window after each consultation, paid teleorientation beyond it, with a 15% platform commission and 85% to the physician."
+        />
+        <WorkingWithTeam
           team={['2 physician founders', 'Project and business stakeholder', '4 developers']}
-          decision={<p>Designing around the relationship between physician and patient, rather than treating Med.co as another messaging app. The experience needed clear boundaries, structured follow-up, and a path to continued care without requiring physicians to share their personal WhatsApp.</p>}
-          impactLabel="Product evolution"
-          impact={<p>What began as a structured post-consultation channel evolved into a broader healthcare service concept, exploring AI-assisted intake, teleorientation, and more structured patient access to physicians.</p>}
         />
       </div>
 
@@ -510,17 +532,17 @@ export default function Medco() {
         </Beat>
       </Chapter>
 
-      {/* 07 Teleorientation vs telemedicine */}
+      {/* 07 Telemonitoring vs paid teleorientation */}
       <Chapter id="care" title="Not every interaction is a new consultation.">
         <Reveal className="cs-prose narrow">
           <p>
-            Med.co distinguishes between continued guidance after an existing consultation and a new paid medical
-            consultation.
+            Med.co distinguishes between monitoring after an existing consultation and new medical guidance that the
+            patient pays for. I defined the rules, payment workflow and physician payouts for both.
           </p>
         </Reveal>
         <div className="cs-flows">
           <Reveal className="cs-flowblock">
-            <p className="cs-ver v2">Teleorientation</p>
+            <p className="cs-ver v2">Telemonitoring</p>
             <h3>Continuity after an existing consultation</h3>
             <Chain steps={['Existing physician relationship', 'Consultation already happened', '30-day follow-up window']} variant="accent" />
             <p className="cs-flow-copy">During the window, the patient can:</p>
@@ -531,12 +553,12 @@ export default function Medco() {
             </ul>
           </Reveal>
           <Reveal className="cs-flowblock after">
-            <p className="cs-ver v2">Telemedicine</p>
-            <h3>A new medical need becomes a new consultation</h3>
-            <Chain steps={['New medical need', 'AI-assisted intake', 'Relevant physician match', 'Paid remote consultation']} variant="accent" />
+            <p className="cs-ver v2">Paid teleorientation</p>
+            <h3>A new medical need becomes paid guidance</h3>
+            <Chain steps={['New medical need', 'AI-assisted intake', 'Relevant physician match', 'Paid teleorientation']} variant="accent" />
             <p className="cs-flow-copy">
-              When the patient needs a new medical consultation rather than follow-up from an existing one, the
-              journey moves into telemedicine: a paid medical interaction with a physician.
+              When the patient needs new guidance rather than follow-up from an existing consultation, the journey
+              moves into paid teleorientation. The platform keeps a 15% commission and the physician receives 85%.
             </p>
           </Reveal>
         </div>
@@ -561,8 +583,8 @@ export default function Medco() {
                 must be verified.
               </p>
               <p>
-                This verification step helps ensure that only qualified professionals can provide teleorientation and
-                telemedicine through the platform.
+                This verification step helps ensure that only qualified professionals can provide telemonitoring and
+                teleorientation through the platform.
               </p>
             </Reveal>
             <Reveal className="md-verify">
@@ -607,15 +629,7 @@ export default function Medco() {
       </Chapter>
 
       {/* 10 Status */}
-      <Chapter id="status" title="V2 is entering its launch phase.">
-        <Reveal className="cs-badges"><span>Currently launching</span><span>Product continues to evolve</span></Reveal>
-        <Reveal className="cs-prose narrow">
-          <p>
-            The second version of Med.co has been substantially developed and is currently moving through launch and
-            continued implementation.
-          </p>
-          <p>The product is already beginning to be used while additional parts of the experience continue to evolve.</p>
-        </Reveal>
+      <Chapter id="status" title="The second version, redesigned around care.">
 
         <Beat label="Before / After" title="The patient home, V1 to V2.">
           <Reveal className="cs-prose narrow">
@@ -687,7 +701,7 @@ export default function Medco() {
           </Reveal>
           <Reveal as="p" className="cs-end-copy">
             Med.co evolved from a simple post-consultation communication tool into a broader digital health experience,
-            and continues evolving toward AI-assisted intake, teleorientation, and telemedicine.
+            designed around post-consultation telemonitoring, paid teleorientation, and AI-assisted intake.
           </Reveal>
         </div>
       </section>
@@ -696,10 +710,10 @@ export default function Medco() {
 
       <section className="cs-nextnav">
         <div className="wrap">
-          <a href="/work/uirajarr" className="cs-next-link">
+          <a href="/work/myclinic360" className="cs-next-link">
             <span className="label">Next project</span>
-            <span className="cs-next-name">UIRAJARR <span aria-hidden="true">→</span></span>
-            <span className="cs-next-cat">GovTech · Public Sector</span>
+            <span className="cs-next-name">MyClinic360 <span aria-hidden="true">→</span></span>
+            <span className="cs-next-cat">Healthcare SaaS</span>
           </a>
           <a href="/#work" className="cs-back">← Back to selected work</a>
         </div>

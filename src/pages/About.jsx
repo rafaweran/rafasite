@@ -1,6 +1,6 @@
 import Reveal from '../components/Reveal'
 import { profile, coreCapabilities } from '../data'
-import ContactLinks from '../components/ContactLinks'
+import HireActions from '../components/HireActions'
 
 // Portrait: replace PORTRAIT with a real photo path (e.g. images/rafaelle-portrait.jpg). Never use stock or generated images.
 const PORTRAIT = 'images/rafaelle-portrait.jpg'
@@ -25,7 +25,7 @@ export default function About() {
             : <div className="ab-portrait-empty"><span className="label">Photo</span><span>Portrait</span></div>}
         </Reveal>
         <div className="ab-hero-text">
-          <Reveal as="p" className="label ab-eyebrow">About · Engineering Design</Reveal>
+          <Reveal as="p" className="label ab-eyebrow">About · Senior Product Designer</Reveal>
           <Reveal as="h1">I design products by starting with how <em>people</em> think.</Reveal>
           <Reveal className="cs-prose">
             <p>
@@ -142,9 +142,9 @@ export default function About() {
       <section className="contact ab-final">
         <div className="wrap">
           <Reveal as="h2">
-            Have a complex product to solve?<br /><a href={`mailto:${profile.email}`}>Let's make it clearer.</a>
+            Open to full-time, in-house product design roles.
           </Reveal>
-          <Reveal><ContactLinks /></Reveal>
+          <Reveal><HireActions /></Reveal>
         </div>
       </section>
     </main>

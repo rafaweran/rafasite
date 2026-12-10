@@ -1,6 +1,6 @@
 import Reveal from '../components/Reveal'
 import Craft from '../components/Craft'
-import ContactLinks from '../components/ContactLinks'
+import HireActions from '../components/HireActions'
 import { profile, domains, coreCapabilities } from '../data'
 
 const aiFlow = [
@@ -17,7 +17,7 @@ export default function HowIWork() {
         <Reveal as="p" className="label">How I work</Reveal>
         <Reveal as="h1">From the problem to the <em>working interface</em>.</Reveal>
         <Reveal as="p" className="ex-hero-sub">
-          How I use AI in delivery, and what my interfaces look like up close.
+          My method is engineering design: I design the product and build the front-end developers work from. Below, how AI fits into that, and what my interfaces look like up close.
         </Reveal>
       </header>
 
@@ -81,8 +81,8 @@ export default function HowIWork() {
 
       <section className="contact">
         <div className="wrap">
-          <Reveal as="h2">Have a complex product to build?<br /><a href={`mailto:${profile.email}`}>Let's talk.</a></Reveal>
-          <Reveal><ContactLinks /></Reveal>
+          <Reveal as="h2">Open to full-time, in-house product design roles.</Reveal>
+          <Reveal><HireActions /></Reveal>
         </div>
       </section>
     </main>

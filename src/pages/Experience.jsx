@@ -1,5 +1,5 @@
 import Reveal from '../components/Reveal'
-import ContactLinks from '../components/ContactLinks'
+import HireActions from '../components/HireActions'
 import { profile, experience, education, companies } from '../data'
 
 // Year ruler, from the first technology role (2003) to now.
@@ -27,7 +27,7 @@ export default function Experience() {
         <Reveal as="h1">Where and when I've <em>worked</em>.</Reveal>
         <Reveal className="ex-hero-row">
           <p className="ex-hero-sub">
-            Engineering design, product thinking, and implementation. {profile.location.split(' · ')[0]}.
+            Senior Product Designer. {profile.location.split(' · ')[0]}.
           </p>
           <CvLink />
         </Reveal>
@@ -57,7 +57,7 @@ export default function Experience() {
         <div className="wrap">
           <ol className="ex-list">
             {experience.map((e) => (
-              <Reveal as="li" key={e.org} className={e.compact ? 'ex-item compact' : 'ex-item'}>
+              <Reveal as="li" key={`${e.org}-${e.period}`} className={e.compact ? 'ex-item compact' : 'ex-item'}>
                 <div className="ex-when">
                   <span>{e.period}</span>
                   <span className="ex-place">{e.place}</span>
@@ -117,8 +117,8 @@ export default function Experience() {
 
       <section className="contact">
         <div className="wrap">
-          <Reveal as="h2">Have a complex product to build?<br /><a href={`mailto:${profile.email}`}>Let's talk.</a></Reveal>
-          <Reveal><ContactLinks /></Reveal>
+          <Reveal as="h2">Open to full-time, in-house product design roles.</Reveal>
+          <Reveal><HireActions /></Reveal>
         </div>
       </section>
     </main>

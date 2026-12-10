@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import Reveal from './components/Reveal'
 import CaseStudy from './components/CaseStudy'
-import ContactLinks from './components/ContactLinks'
+import HireActions from './components/HireActions'
 import MyClinic360 from './pages/MyClinic360'
 import Medco from './pages/Medco'
-import Uirajarr from './pages/Uirajarr'
 import About from './pages/About'
 import Experience from './pages/Experience'
 import HowIWork from './pages/HowIWork'
@@ -42,10 +41,10 @@ function Hero() {
   return (
     <header className="hero wrap hero-grid">
       <div className="hero-text">
-        <Reveal as="p" className="hero-role">Engineering Design · Product Thinking · Implementation</Reveal>
+        <Reveal as="p" className="hero-role">Senior Product Designer · Product Strategy · Front-end Implementation</Reveal>
         <Reveal as="h1" className="hero-line">I turn complex problems into products that <em>work</em>.</Reveal>
-        <Reveal as="p" className="hero-sub">I design the product and build its front-end, handing working interfaces to back-end engineers. Engineering, design, and product thinking in one person, from strategy to implementation.</Reveal>
-        <Reveal as="p" className="hero-meta">Edmonton, Canada · Originally from Brazil · 15+ years in technology · {profile.workEligibility}</Reveal>
+        <Reveal as="p" className="hero-sub">I work from the business goal to the shipped screen: research, product direction, interface design, and the front-end that developers build on. Fifteen years in technology, ten in product design.</Reveal>
+        <Reveal as="p" className="hero-meta">Senior Product Designer · Edmonton, Canada · Originally from Brazil · {profile.workEligibility}</Reveal>
       </div>
       <Reveal className="hero-avatar">
         <img src={`${import.meta.env.BASE_URL}images/rafaelle-portrait.jpg`} alt="Rafaelle Weran" />
@@ -172,7 +171,7 @@ function Home() {
           <SectionHead title="Experience" meta="2010 to Present" />
           <ul className="exp-sum">
             {experience.filter((e) => !e.compact).map((e) => (
-              <Reveal as="li" key={e.org}>
+              <Reveal as="li" key={`${e.org}-${e.period}`}>
                 <span className="exp-sum-period">{e.period}</span>
                 <span className="exp-sum-role">{e.role}</span>
                 <span className="exp-sum-org">{e.org}</span>
@@ -185,13 +184,11 @@ function Home() {
 
       <section id="contact" className="contact">
         <div className="wrap">
-          <Reveal as="h2">
-            Have a complex product to build?<br /><a href={`mailto:${profile.email}`}>Let's talk.</a>
-          </Reveal>
+          <Reveal as="h2">Open to full-time, in-house product design roles.</Reveal>
           <Reveal as="p" className="contact-sub">
-            I take complex products from ambiguity to a working front-end. Open to full-time, in-house roles in engineering design and product design.
+            I am looking for a product team where design sits close to the business decisions. Edmonton, hybrid or remote. Eligible to work in Canada.
           </Reveal>
-          <Reveal><ContactLinks /></Reveal>
+          <Reveal><HireActions /></Reveal>
           <footer>
             <span>© 2026 {profile.name}</span>
             <ul>
@@ -207,7 +204,7 @@ function Home() {
 
 // Minimal path router. Old "#/work/<id>" links are redirected to "/work/<id>"; "/#anchor" scrolls on the home page.
 const pages = {
-  '/work/myclinic360': MyClinic360, '/work/medco': Medco, '/work/uirajarr': Uirajarr,
+  '/work/myclinic360': MyClinic360, '/work/medco': Medco,
   '/about': About, '/experience': Experience, '/how-i-work': HowIWork,
 }
 const currentPath = () => window.location.pathname.replace(/\/+$/, '') || '/'
